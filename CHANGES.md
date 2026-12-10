@@ -1,6 +1,9 @@
 unreleased
 ----------
 
+- Fix a bug in `ppxlib-pp-ast` where the parser entry points for structures and
+  signatures were swapped when supplied as source strings (#661, @tom-tector)
+
 0.39.0
 ------
 
