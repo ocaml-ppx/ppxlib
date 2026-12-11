@@ -72,8 +72,8 @@ let parse_node ~kind ~input_name input =
   | Expression -> Ast.Exp (Parse.expression lexbuf)
   | Pattern -> Ast.Pat (Parse.pattern lexbuf)
   | Core_type -> Ast.Typ (Parse.core_type lexbuf)
-  | Signature -> Ast.Str (Parse.implementation lexbuf)
-  | Structure -> Ast.Sig (Parse.interface lexbuf)
+  | Structure -> Ast.Str (Parse.implementation lexbuf)
+  | Signature -> Ast.Sig (Parse.interface lexbuf)
 
 let load_input ~kind ~input_name input =
   match ((kind : Kind.t), (input : Input.t)) with
