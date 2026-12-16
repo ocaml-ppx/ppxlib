@@ -76,3 +76,34 @@ or on a single core_type:
           ]
       ]
     )
+
+Structures and signatures can also be supplied directly as source strings:
+
+  $ ppxlib-pp-ast --str "let x = 1 + 2"
+  [ Pstr_value
+      ( Nonrecursive
+      , [ { pvb_pat = Ppat_var "x"
+          ; pvb_expr =
+              Pexp_apply
+                ( Pexp_ident (Lident "+")
+                , [ ( Nolabel, Pexp_constant (Pconst_integer ( "1", None)))
+                  ; ( Nolabel, Pexp_constant (Pconst_integer ( "2", None)))
+                  ]
+                )
+          ; pvb_constraint = None
+          ; pvb_attributes = __attrs
+          ; pvb_loc = __loc
+          }
+        ]
+      )
+  ]
+
+  $ ppxlib-pp-ast --sig "val x : int"
+  [ Psig_value
+      { pval_name = "x"
+      ; pval_type = Ptyp_constr ( Lident "int", [])
+      ; pval_prim = []
+      ; pval_attributes = __attrs
+      ; pval_loc = __loc
+      }
+  ]
